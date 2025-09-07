@@ -1,0 +1,154 @@
+.cartIcon {
+  position: relative;
+  background-color: var(--surface-primary);
+  border: 2px solid var(--border-primary);
+  border-radius: 12px;
+  color: var(--main-color);
+  padding: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 48px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+  text-decoration: none;
+}
+
+.cartIcon:hover {
+  background-color: var(--surface-secondary);
+  border-color: var(--main-color);
+  box-shadow: 0 0 20px rgba(var(--main-color-rgb), 0.2), var(--shadow-lg);
+  transform: scale(1.05);
+  color: var(--main-color);
+}
+
+.cartIcon:active {
+  transform: scale(0.95);
+}
+
+.iconWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  font-size: 18px;
+  transition: all var(--transition-normal);
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--main-color);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--surface-primary);
+  animation: pulse 2s infinite;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.rtl .badge {
+  right: auto;
+  left: -8px;
+}
+
+/* Gaming-style glow effect */
+.cartIcon::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(
+    45deg,
+    var(--main-color),
+    transparent,
+    var(--main-color)
+  );
+  border-radius: 12px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.cartIcon:hover::before {
+  opacity: 0.3;
+  animation: borderRotate 3s linear infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes borderRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .cartIcon {
+    padding: 6px;
+    height: 36px;
+    min-width: 44px;
+  }
+
+  .icon {
+    font-size: 16px;
+  }
+
+  .badge {
+    font-size: 10px;
+    min-width: 16px;
+    height: 16px;
+    top: -6px;
+    right: -6px;
+  }
+
+  .rtl .badge {
+    left: -6px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .cartIcon {
+    transition: none;
+    animation: none;
+  }
+
+  .cartIcon:hover {
+    transform: none;
+  }
+
+  .badge {
+    animation: none;
+  }
+}

@@ -1,0 +1,280 @@
+.section {
+  background-color: var(--bg-primary);
+  padding: 80px 0;
+  color: var(--text-primary);
+}
+
+.titleGroup {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--main-color);
+  margin-bottom: 10px;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background-color: var(--main-color);
+  border-radius: 2px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+}
+
+.featuresGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.featureCard {
+  background-color: var(--surface-primary);
+  padding: 30px;
+  border-radius: 15px;
+  transition: transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+  width: calc(33.333% - 20px);
+  flex-grow: 1;
+  min-width: 300px;
+  position: relative;
+  overflow: hidden;
+  gap: 15px;
+  will-change: transform, box-shadow;
+  border: 1px solid var(--border-primary);
+}
+
+.featureCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 4px;
+  background-color: var(--main-color);
+  transition: width var(--transition-normal);
+}
+
+.featureCard:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-xl);
+}
+
+.featureCard:hover::before {
+  width: 100%;
+}
+
+.cardText {
+  text-align: left;
+  flex-grow: 1;
+}
+
+.rtl .cardText {
+  text-align: right;
+}
+
+.cardTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--text-primary);
+}
+
+.cardDescription {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.cardIconWrapper {
+  background-color: var(--main-color);
+  border-radius: 12px;
+  min-width: 80px;
+  height: 80px;
+  font-size: 2.5rem;
+  color: white;
+  box-shadow: 0 0 20px rgba(var(--main-color-rgb), 0.5);
+  transition: all var(--transition-slow);
+  position: relative;
+  overflow: hidden;
+  will-change: transform, box-shadow;
+}
+
+.cardIconWrapper::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.1)
+  );
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all var(--transition-slow);
+}
+
+.featureCard:hover .cardIconWrapper {
+  animation: icon-pulse 1.2s ease-in-out infinite;
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 0 30px rgba(var(--main-color-rgb), 0.8),
+    0 0 50px rgba(var(--main-color-rgb), 0.4);
+  background: linear-gradient(
+    135deg,
+    var(--main-color),
+    var(--main-color-hover)
+  );
+}
+
+.featureCard:hover .cardIconWrapper::before {
+  width: 100%;
+  height: 100%;
+  animation: ripple 1s ease-out infinite;
+}
+
+@keyframes icon-pulse {
+  0%,
+  100% {
+    border-radius: 12px;
+    transform: scale(1.1) rotate(5deg);
+  }
+
+  25% {
+    border-radius: 20px;
+    transform: scale(1.15) rotate(-2deg);
+  }
+
+  50% {
+    border-radius: 50%;
+    transform: scale(1.1) rotate(8deg);
+  }
+
+  75% {
+    border-radius: 25px;
+    transform: scale(1.12) rotate(-5deg);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .featureCard {
+    width: calc(50% - 15px);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 20px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .featureCard {
+    width: 100%;
+    min-width: unset;
+    padding: 25px;
+  }
+
+  .cardIconWrapper {
+    min-width: 70px;
+    height: 70px;
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 40px 15px;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .featureCard {
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .cardTitle {
+    font-size: 1.1rem;
+  }
+
+  .cardDescription {
+    font-size: 0.9rem;
+  }
+
+  .cardIconWrapper {
+    min-width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+  }
+}
+
+/* Performance optimizations */
+@media (prefers-reduced-motion: reduce) {
+  .featureCard,
+  .cardIconWrapper {
+    transition: none;
+  }
+
+  .featureCard:hover {
+    transform: none;
+  }
+
+  .featureCard:hover .cardIconWrapper {
+    animation: none;
+    transform: none;
+  }
+
+  .featureCard:hover .cardIconWrapper::before {
+    animation: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .featureCard {
+    border: 2px solid var(--border-primary);
+  }
+
+  .cardTitle {
+    font-weight: 700;
+  }
+}

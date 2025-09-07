@@ -1,0 +1,377 @@
+/* Tickets Page */
+.ticketsPage {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding-bottom: 50px;
+}
+
+.ticketsPage.rtl {
+  direction: rtl;
+}
+
+/* Header */
+.header {
+  background: var(--surface-primary);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.headerContent {
+  align-items: center;
+  gap: 20px;
+}
+
+.headerLeft {
+  gap: 20px;
+  align-items: center;
+}
+
+.headerIcon {
+  font-size: 2.5rem;
+  color: var(--main-color);
+  padding: 15px;
+  background: var(--main-color-light);
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(var(--main-color-rgb), 0.2);
+}
+
+.title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 5px 0;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.newTicketBtn {
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all var(--transition-normal);
+}
+
+.newTicketBtn:hover {
+  transform: translateY(-2px);
+}
+
+/* Tickets Section */
+.ticketsSection {
+  padding: 40px 0;
+}
+
+/* Empty State */
+.emptyState {
+  padding: 80px 20px;
+  gap: 20px;
+}
+
+.emptyIcon {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+.emptyState h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.emptyState p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin: 0;
+  text-align: center;
+}
+
+.createFirstBtn {
+  margin-top: 10px;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+/* Tickets List */
+.ticketsList {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Ticket Card */
+.ticketCard {
+  background: var(--surface-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 15px;
+  padding: 25px;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+}
+
+.ticketCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(var(--main-color-rgb), 0.1);
+  border-color: var(--main-color);
+}
+
+/* Ticket Header */
+.ticketHeader {
+  margin-bottom: 15px;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.ticketInfo {
+  gap: 15px;
+  align-items: center;
+  flex: 1;
+}
+
+.ticketId {
+  gap: 5px;
+  align-items: center;
+  background: var(--main-color-light);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.idLabel {
+  color: var(--main-color);
+  font-size: 0.9rem;
+}
+
+.idNumber {
+  color: var(--main-color);
+  font-size: 1rem;
+}
+
+.ticketTitle {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  flex: 1;
+}
+
+.ticketMeta {
+  gap: 15px;
+  align-items: center;
+}
+
+/* Priority */
+.priority {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.priorityHigh {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.priorityMedium {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.priorityLow {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+/* Status */
+.status {
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.statusIcon {
+  font-size: 0.8rem;
+}
+
+.statusOpen {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.statusInProgress {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.statusResolved {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+/* Ticket Body */
+.ticketBody {
+  margin: 15px 0;
+}
+
+.ticketDescription {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Ticket Footer */
+.ticketFooter {
+  margin-top: 20px;
+  align-items: center;
+  gap: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-primary);
+}
+
+.ticketDates {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex: 1;
+}
+
+.dateLabel {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.dateValue {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.viewBtn {
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all var(--transition-normal);
+}
+
+.viewBtn:hover {
+  transform: translateY(-2px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .headerContent {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .headerLeft {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .headerIcon {
+    font-size: 2rem;
+    padding: 12px;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .newTicketBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ticketCard {
+    padding: 20px;
+  }
+
+  .ticketHeader {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .ticketInfo {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .ticketMeta {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .ticketFooter {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+
+  .ticketDates {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .viewBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* RTL Adjustments */
+.rtl .ticketCard:hover {
+  transform: translateY(-5px);
+}
+
+.rtl .ticketDates {
+  text-align: right;
+}
+
+.rtl .emptyState {
+  text-align: center;
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .ticketCard {
+  background: var(--surface-secondary);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .ticketCard:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .ticketFooter {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}

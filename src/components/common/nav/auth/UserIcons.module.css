@@ -1,0 +1,163 @@
+.userIcons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.userIcons.rtl {
+  direction: rtl;
+}
+
+/* Icon Link Styles */
+.iconLink {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+.iconLink:hover {
+  transform: translateY(-2px);
+}
+
+.iconWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.iconWrapper:hover {
+  background: var(--main-color);
+  border-color: var(--main-color);
+  box-shadow: 0 0 15px rgba(var(--main-color-rgb), 0.4),
+    0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.iconWrapper:hover .icon {
+  color: white;
+  transform: scale(1.1);
+}
+
+.icon {
+  font-size: 18px;
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+/* Badge Styles */
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--main-color);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--nav-bg);
+  animation: pulse 2s infinite;
+}
+
+.userIcons.rtl .badge {
+  right: auto;
+  left: -5px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Profile Avatar */
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .userIcons {
+    gap: 8px;
+  }
+
+  .iconWrapper {
+    width: 36px;
+    height: 36px;
+  }
+
+  .icon {
+    font-size: 16px;
+  }
+
+  .badge {
+    font-size: 10px;
+    min-width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .userIcons {
+    gap: 6px;
+  }
+
+  .iconWrapper {
+    width: 32px;
+    height: 32px;
+  }
+
+  .icon {
+    font-size: 14px;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Special hover effects for cart and wishlist */
+.iconLink:nth-child(1) .iconWrapper:hover {
+  background: #28a745;
+  border-color: #28a745;
+}
+
+.iconLink:nth-child(2) .iconWrapper:hover {
+  background: #dc3545;
+  border-color: #dc3545;
+}
+
+/* Animation for badge count changes */
+.badge {
+  animation: badgeAppear 0.3s ease-out;
+}
+
+@keyframes badgeAppear {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

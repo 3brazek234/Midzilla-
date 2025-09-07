@@ -1,0 +1,720 @@
+/* Card Page Styles */
+.cardPage {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--bg-primary) 0%,
+    var(--bg-secondary) 50%,
+    var(--bg-tertiary) 100%
+  );
+  position: relative;
+  overflow-x: hidden;
+}
+
+.cardPage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at 20% 30%,
+      rgba(var(--main-color-rgb), 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(var(--main-color-rgb), 0.08) 0%,
+      transparent 50%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hero Section */
+.heroSection {
+  padding: clamp(80px, 12vw, 120px) 0 clamp(60px, 8vw, 80px);
+  position: relative;
+  z-index: 1;
+}
+
+.heroContent {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(var(--main-color-rgb), 0.15);
+  color: var(--main-color);
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 32px;
+  border: 2px solid rgba(var(--main-color-rgb), 0.3);
+  backdrop-filter: blur(15px);
+  box-shadow: var(--shadow-glow);
+  transition: all var(--transition-normal);
+}
+
+.heroBadge:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl), var(--shadow-glow);
+}
+
+.heroTitle {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  margin: 0 0 24px 0;
+  background: linear-gradient(
+    135deg,
+    var(--main-color) 0%,
+    var(--main-color-hover) 50%,
+    var(--main-color-dark) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+.heroSubtitle {
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 48px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.heroStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 30px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.stat {
+  text-align: center;
+  padding: 24px;
+  background: var(--glass-bg);
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(15px);
+  transition: all var(--transition-normal);
+}
+
+.stat:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(var(--main-color-rgb), 0.4);
+}
+
+.statNumber {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--main-color);
+  margin-bottom: 8px;
+}
+
+.statLabel {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Filters Section */
+.filtersSection {
+  padding: 40px 0;
+  background: var(--surface-primary);
+  border-top: 1px solid var(--border-primary);
+  border-bottom: 1px solid var(--border-primary);
+  position: sticky;
+  top: 80px;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.filters {
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.categories {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.categoryBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--surface-secondary);
+  border: 2px solid var(--border-primary);
+  border-radius: 25px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.categoryBtn:hover {
+  background: var(--surface-hover);
+  border-color: rgba(var(--main-color-rgb), 0.3);
+  color: var(--main-color);
+  transform: translateY(-2px);
+}
+
+.categoryBtn.active {
+  background: var(--main-color);
+  border-color: var(--main-color);
+  color: white;
+  box-shadow: var(--shadow-glow);
+}
+
+.sortOptions {
+  margin-left: auto;
+}
+
+.sortSelect {
+  padding: 12px 16px;
+  background: var(--surface-secondary);
+  border: 2px solid var(--border-primary);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 200px;
+  transition: all var(--transition-normal);
+}
+
+.sortSelect:focus {
+  outline: none;
+  border-color: var(--main-color);
+  box-shadow: 0 0 0 3px rgba(var(--main-color-rgb), 0.2);
+}
+
+/* Cards Section */
+.cardsSection {
+  padding: clamp(60px, 8vw, 100px) 0;
+  position: relative;
+  z-index: 1;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+/* Game Card */
+.gameCard {
+  background: var(--surface-primary);
+  border-radius: 24px;
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-primary);
+  transition: all var(--transition-slow);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.gameCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--main-color),
+    var(--main-color-hover)
+  );
+  transform: scaleX(0);
+  transition: transform var(--transition-normal);
+}
+
+.gameCard:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: var(--shadow-xl), 0 20px 40px rgba(var(--main-color-rgb), 0.15);
+  border-color: rgba(var(--main-color-rgb), 0.4);
+}
+
+.gameCard:hover::before {
+  transform: scaleX(1);
+}
+
+.gameCard.popular {
+  border-color: var(--main-color);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.popularBadge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: linear-gradient(135deg, #ff6b35, #f7931e);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+  animation: pulse 2s infinite;
+}
+
+.discountBadge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--error-color);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.cardImage {
+  position: relative;
+  height: 180px;
+  background: linear-gradient(
+    135deg,
+    var(--main-color-light),
+    rgba(var(--main-color-rgb), 0.05)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.gameIcon {
+  font-size: 4rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  transition: transform var(--transition-normal);
+}
+
+.gameCard:hover .gameIcon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.cardOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.gameCard:hover .cardOverlay {
+  opacity: 1;
+}
+
+.wishlistBtn {
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  backdrop-filter: blur(10px);
+}
+
+.wishlistBtn:hover {
+  background: var(--main-color);
+  transform: scale(1.1);
+}
+
+.cardContent {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardTitle {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 12px 0;
+  line-height: 1.3;
+}
+
+.cardDescription {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.cardFeatures {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.feature {
+  font-size: 0.9rem;
+  color: var(--main-color);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardRating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.starFilled {
+  color: #ffd700;
+  font-size: 16px;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+.starEmpty {
+  color: var(--text-tertiary);
+  font-size: 16px;
+}
+
+.ratingText {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.cardPrice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.originalPrice {
+  font-size: 1.1rem;
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+.currentPrice {
+  font-size: 1.6rem;
+  color: var(--main-color);
+  font-weight: 800;
+}
+
+.addToCartBtn {
+  background: var(--main-color);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.addToCartBtn:hover {
+  background: var(--main-color-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.addToCartBtn:active {
+  transform: translateY(0);
+}
+
+.addToCartBtn.loading {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Empty State */
+.emptyState {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 4rem;
+  margin-bottom: 24px;
+  opacity: 0.5;
+}
+
+.emptyTitle {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.emptyText {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Features Section */
+.featuresSection {
+  padding: clamp(60px, 8vw, 100px) 0;
+  background: var(--surface-secondary);
+  border-top: 1px solid var(--border-primary);
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.featureCard {
+  background: var(--surface-primary);
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid var(--border-primary);
+  transition: all var(--transition-normal);
+}
+
+.featureCard:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(var(--main-color-rgb), 0.3);
+}
+
+.featureIcon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.featureTitle {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.featureText {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* RTL Support */
+.rtl .popularBadge {
+  left: auto;
+  right: 16px;
+}
+
+.rtl .discountBadge {
+  right: auto;
+  left: 16px;
+}
+
+.rtl .sortOptions {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.rtl .cardPrice {
+  flex-direction: row-reverse;
+}
+
+.rtl .cardRating {
+  flex-direction: row-reverse;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .cardsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroStats {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .categories {
+    justify-content: center;
+  }
+
+  .sortOptions {
+    margin: 0;
+  }
+
+  .sortSelect {
+    width: 100%;
+  }
+
+  .cardsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .featuresGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroSection {
+    padding: 60px 0 40px;
+  }
+
+  .heroBadge {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+
+  .categoryBtn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+
+  .gameCard {
+    border-radius: 16px;
+  }
+
+  .cardContent {
+    padding: 20px;
+  }
+
+  .cardImage {
+    height: 140px;
+  }
+
+  .gameIcon {
+    font-size: 3rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .gameCard,
+  .categoryBtn,
+  .addToCartBtn,
+  .featureCard,
+  .stat {
+    transition: none;
+  }
+
+  .gameCard:hover,
+  .categoryBtn:hover,
+  .addToCartBtn:hover,
+  .featureCard:hover,
+  .stat:hover {
+    transform: none;
+  }
+
+  .popularBadge {
+    animation: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .gameCard {
+    border-width: 2px;
+  }
+
+  .categoryBtn {
+    border-width: 2px;
+  }
+
+  .addToCartBtn {
+    border: 2px solid var(--main-color-dark);
+  }
+}

@@ -1,0 +1,456 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(15, 23, 42, 0.85) 50%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 1000;
+  animation: overlayFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+.switchText {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-top: 24px;
+  font-size: 0.95rem;
+}
+.switchButton {
+  background: none;
+  border: none;
+  color: var(--main-color);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+  margin-left: 4px;
+  transition: all var(--transition-normal);
+  border-radius: 6px;
+}
+.modal {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.85) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 15px 35px rgba(0, 0, 0, 0.1),
+    0 5px 15px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  padding: 48px;
+  border-radius: 24px;
+  position: relative;
+  width: 420px;
+  max-width: 95vw;
+  gap: 24px;
+  animation: modalSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+/* Dark mode modal styles */
+[data-theme="dark"] .modal {
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.95) 0%,
+    rgba(15, 23, 42, 0.9) 100%
+  );
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 15px 35px rgba(0, 0, 0, 0.3),
+    0 5px 15px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(98, 181, 47, 0.2);
+}
+
+.modal:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.2), 0 20px 45px rgba(0, 0, 0, 0.15),
+    0 8px 25px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 0 0 1px rgba(98, 181, 47, 0.3);
+}
+
+[data-theme="dark"] .modal:hover {
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.6), 0 20px 45px rgba(0, 0, 0, 0.4),
+    0 8px 25px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 0 1px rgba(98, 181, 47, 0.4);
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-50px);
+    box-shadow: none;
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    box-shadow: 0 0 20px rgba(var(--main-color-rgb), 0.5),
+      0 0 40px rgba(var(--main-color-rgb), 0.3),
+      0 0 60px rgba(var(--main-color-rgb), 0.1), 0 8px 32px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+}
+
+.closeButton {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  cursor: pointer;
+  color: rgba(100, 116, 139, 0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .closeButton {
+  background: rgba(51, 65, 85, 0.6);
+  border-color: rgba(148, 163, 184, 0.1);
+  color: rgba(148, 163, 184, 0.7);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.closeButton:hover {
+  transform: scale(1.1) rotate(90deg);
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: rgb(239, 68, 68);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.2), 0 6px 20px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+[data-theme="dark"] .closeButton:hover {
+  background: rgba(239, 68, 68, 0.15);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.3), 0 6px 20px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.form {
+  width: 100%;
+  gap: 15px;
+}
+
+.form input {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 2px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .form input {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(148, 163, 184, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.form input:focus {
+  border-color: rgba(98, 181, 47, 0.6);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 4px rgba(98, 181, 47, 0.1),
+    0 8px 25px rgba(98, 181, 47, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transform: translateY(-2px) scale(1.02);
+}
+
+[data-theme="dark"] .form input:focus {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(98, 181, 47, 0.4);
+  box-shadow: 0 0 0 4px rgba(98, 181, 47, 0.1),
+    0 8px 25px rgba(98, 181, 47, 0.2), 0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.form input::placeholder {
+  color: rgba(148, 163, 184, 0.6);
+  font-weight: 400;
+}
+
+[data-theme="dark"] .form input::placeholder {
+  color: rgba(148, 163, 184, 0.5);
+}
+
+.submitButton {
+  padding: 16px 24px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(
+    135deg,
+    rgb(98, 181, 47) 0%,
+    rgb(76, 174, 76) 50%,
+    rgb(98, 181, 47) 100%
+  );
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(98, 181, 47, 0.3), 0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  letter-spacing: 0.5px;
+}
+
+.submitButton::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.submitButton:hover {
+  background: linear-gradient(
+    135deg,
+    rgb(76, 174, 76) 0%,
+    rgb(58, 158, 58) 50%,
+    rgb(76, 174, 76) 100%
+  );
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 35px rgba(98, 181, 47, 0.4), 0 8px 20px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.submitButton:hover::before {
+  left: 100%;
+}
+
+.submitButton:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 0 6px 20px rgba(98, 181, 47, 0.3), 0 3px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Modern title styling */
+.modal h2 {
+  background: linear-gradient(
+    135deg,
+    rgb(98, 181, 47) 0%,
+    rgb(76, 174, 76) 50%,
+    rgb(98, 181, 47) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 32px;
+  letter-spacing: -0.5px;
+  position: relative;
+}
+
+[data-theme="dark"] .modal h2 {
+  background: linear-gradient(
+    135deg,
+    rgb(132, 204, 22) 0%,
+    rgb(98, 181, 47) 50%,
+    rgb(132, 204, 22) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.modal h2::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(98, 181, 47, 0.6) 50%,
+    transparent 100%
+  );
+  border-radius: 2px;
+}
+
+/* Error Message */
+.error {
+  color: #ff4444;
+  font-size: 14px;
+  text-align: center;
+  padding: 8px 12px;
+  background: rgba(255, 68, 68, 0.1);
+  border: 1px solid rgba(255, 68, 68, 0.3);
+  border-radius: 6px;
+  margin: -5px 0 10px 0;
+}
+
+/* Loading Spinner */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Disabled state for form elements */
+.form input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.submitButton:disabled:hover {
+  transform: none !important;
+  box-shadow: 0 8px 25px rgba(98, 181, 47, 0.3), 0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .modal {
+    width: 95vw;
+    padding: 32px 24px;
+    margin: 20px;
+    border-radius: 20px;
+  }
+
+  .modal h2 {
+    font-size: 28px;
+    margin-bottom: 24px;
+  }
+
+  .form input {
+    padding: 14px 18px;
+    font-size: 16px;
+  }
+
+  .submitButton {
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+
+  .closeButton {
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal {
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+
+  .modal h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .form input,
+  .submitButton {
+    padding: 12px 16px;
+  }
+}
+
+/* Performance optimizations */
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .modal,
+  .form input,
+  .submitButton,
+  .closeButton {
+    animation: none;
+    transition: none;
+  }
+
+  .modal:hover,
+  .form input:focus,
+  .submitButton:hover,
+  .closeButton:hover {
+    transform: none;
+  }
+}
+
+/* Will-change optimizations for smoother animations */
+.modal,
+.form input,
+.submitButton,
+.closeButton {
+  will-change: transform, box-shadow;
+}
+
+.submitButton::before {
+  will-change: left;
+}

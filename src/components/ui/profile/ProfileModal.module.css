@@ -1,0 +1,474 @@
+/* Profile Modal Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 1002;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Profile Modal */
+.modal {
+  max-width: 480px;
+  width: 100%;
+  max-height: 85vh;
+  border-radius: 20px;
+  overflow: hidden;
+  animation: modalSlideIn 0.3s ease-out;
+  position: relative;
+}
+
+.modal.rtl {
+  direction: rtl;
+}
+
+/* Close Button */
+.closeBtn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal.rtl .closeBtn {
+  right: auto;
+  left: 15px;
+}
+
+.closeBtn:hover {
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--text-primary);
+  transform: rotate(90deg);
+}
+
+/* Edit Button */
+.editBtn {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal.rtl .editBtn {
+  left: auto;
+  right: 15px;
+}
+
+.editBtn:hover {
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--text-primary);
+  transform: rotate(90deg);
+}
+
+.editBtn.editing {
+  background: var(--danger-color);
+  color: white;
+}
+
+.editBtn.editing:hover {
+  background: var(--danger-hover);
+  transform: scale(1.1);
+}
+
+/* Content */
+.content {
+  padding: 35px 30px;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.content::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+/* User Section */
+.userSection {
+  margin-bottom: 25px;
+  gap: 12px;
+}
+
+.avatarContainer {
+  position: relative;
+}
+
+.avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--main-color);
+  box-shadow: 0 4px 15px rgba(var(--main-color-rgb), 0.3);
+}
+
+.avatarPlaceholder {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--main-color),
+    var(--main-color-hover)
+  );
+  color: white;
+  font-size: 20px;
+  box-shadow: 0 4px 15px rgba(var(--main-color-rgb), 0.3);
+}
+
+.avatarIcon {
+  font-size: 28px;
+}
+
+.userName {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  text-align: center;
+}
+
+/* Info Section */
+.infoSection {
+  margin-bottom: 25px;
+  gap: 15px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.infoItem {
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 15px;
+  background: var(--surface-secondary);
+  border-radius: 10px;
+  border: 1px solid var(--border-primary);
+  transition: all var(--transition-normal);
+  width: 350px;
+  max-width: 90%;
+  flex-grow: 0;
+}
+
+.infoItem:hover {
+  border-color: var(--main-color);
+  background: var(--main-color-light);
+}
+
+.infoIcon {
+  font-size: 14px;
+  color: var(--main-color);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.infoDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.infoLabel {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.infoValue {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Input Fields */
+.nameInput {
+  width: 100%;
+  max-width: 250px;
+  text-align: center;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--main-color);
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 5px;
+  margin-top: 10px;
+  transition: all var(--transition-normal);
+}
+
+.nameInput:focus {
+  outline: none;
+  border-color: var(--main-color-hover);
+}
+
+.infoInput {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--main-color);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 5px 0;
+  transition: all var(--transition-normal);
+}
+
+.infoInput:focus {
+  outline: none;
+  border-color: var(--main-color-hover);
+}
+
+/* Links Section */
+.linksSection {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+  justify-content: center;
+}
+
+.linkItem {
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  width: 350px;
+  max-width: 90%;
+  flex-grow: 0;
+}
+
+.linkItem:hover {
+  transform: translateX(5px);
+}
+
+.rtl .linkItem:hover {
+  transform: translateX(-5px);
+}
+
+.linkIcon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Logout Section */
+.logoutSection {
+  border-top: 1px solid var(--border-primary);
+  padding-top: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.logoutBtn {
+  width: 350px;
+  max-width: 90%;
+  background: var(--danger-color, #ef4444);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  justify-content: center;
+  gap: 10px;
+}
+
+.logoutBtn:hover {
+  background: var(--danger-hover, #dc2626);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.logoutIcon {
+  font-size: 14px;
+}
+
+/* Save Section */
+.saveSection {
+  margin: 25px 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.saveBtn {
+  width: 350px;
+  max-width: 90%;
+  background: var(--main-color);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  justify-content: center;
+  gap: 10px;
+}
+
+.saveBtn:hover {
+  background: var(--main-color-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(var(--main-color-rgb), 0.3);
+}
+
+.saveIcon {
+  font-size: 14px;
+}
+
+/* Animations */
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .overlay {
+    padding: 10px;
+  }
+
+  .modal {
+    max-width: 100%;
+    max-height: 90vh;
+  }
+
+  .content {
+    padding: 30px 20px;
+  }
+
+  .closeBtn {
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .modal.rtl .closeBtn {
+    right: auto;
+    left: 10px;
+  }
+
+  .userName {
+    font-size: 1.1rem;
+  }
+
+  .avatar,
+  .avatarPlaceholder {
+    width: 65px;
+    height: 65px;
+  }
+
+  .avatarIcon {
+    font-size: 24px;
+  }
+
+  .infoItem {
+    padding: 10px 12px;
+  }
+
+  .linkItem {
+    padding: 10px 15px;
+  }
+
+  .logoutBtn {
+    padding: 10px 15px;
+  }
+
+  .editBtn {
+    top: 10px;
+    left: 10px;
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .modal.rtl .editBtn {
+    left: auto;
+    right: 10px;
+  }
+
+  .nameInput {
+    font-size: 1.1rem;
+    max-width: 200px;
+  }
+
+  .infoInput {
+    font-size: 0.85rem;
+  }
+
+  .saveBtn {
+    padding: 10px 15px;
+  }
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .modal {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme="dark"] .header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .infoItem {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .infoItem:hover {
+  background: rgba(var(--main-color-rgb), 0.1);
+}
+
+[data-theme="dark"] .logoutSection {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
